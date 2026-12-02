@@ -1,6 +1,6 @@
 #define CRT_SOURCE
 #define CRT_NOT_USE_NAMESPACE
-#define CRT_IMPORT "unsafe/mem/dbg_alloc.h"
+#define CRT_IMPORT unsafe/mem/dbg_alloc
 #include "../include/libcrt/crt.h"
 
 #include <stdio.h>

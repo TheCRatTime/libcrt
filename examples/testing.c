@@ -1,6 +1,6 @@
 #define CRT_SOURCE
 #define CRT_NOT_USE_NAMESPACE
-#define CRT_IMPORT "unsafe/tools/testing.h"
+#define CRT_IMPORT unsafe/tools/testing
 #include "../include/libcrt/crt.h"
 
 testing_defines; /* needed only in one file */

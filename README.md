@@ -4,22 +4,37 @@
 ## Description
 This is a union of TheCRatTime's libraries with namespaces and import system.
 
+See **Provides...** to see library functions.
+
 ### Features
-- **Namespace**: all of functions starts with "Crt", to disable it, you can
+- **Namespace**: all of functions starts with "Crt"/"crt_", to disable it, you can
 define **CRT_NOT_USE_NAMESPACE** and include headers
 from **unsafe/** directory.
 
 - **Import System**: e.g. for include **mem/atexit.h** you don't write
-**libcrt/mem/atexit.h**, you can define **CRT_IMPORT** (maximal value: 6)
+**libcrt/mem/atexit.h**, you can define **CRT_IMPORT** (maximal value: 8)
 with **"mem/atexit.h"** and only include **libcrt/crt.h** or
 **libcrt/crt_import.h**.
 
-- **C89**/**ANSI C**: FULL library written in this standard.
+- **C89**/**ANSI C**: code standard.
 - **stb-style** library
+
+### Build
+Needed:
+- C Compiler
+- CMake 3.10 and greater
+- CMake builder (like GNU Make)
+
+```bash
+cmake -B build
+cd build/
+cmake --build .
+```
 
 ### Provides...
 The **libcrt** provides some tools:
 - **Arena and Allocators**: you can found arena, debug and block allocator.
+- **Garbage collector**: you don't need to free data.
 - **RLE and HEX**: tools that can compress data and encode string to hexadecimal format
 - **Error handler**: **cerrors** with commands **cerrors.New(...)**.
 - **Hashmap and evaulator**: there is hashmap and **CrtEval()**
@@ -27,26 +42,19 @@ The **libcrt** provides some tools:
 - **I was here**: printf-debug project, where you writes **iwashere()** for understand,
   where your program falling.
 - **better**: project that makes your code better.
+- **tui**: write headers, tags and logs.
+- **cint**: exact **uint**/**int** types, can wrap C99 **stdint.h**, have
+  macro like **PFu8**.
+- **callback**: see funny messages at program signals.
+  Warning: uses **fputs** at signal handler (ISO 9899:1990 -> UB).
+- **dotenv**: .env file parser (**KEY=VALUE**).
 
-You can found project by link `https://github.com/TheCRatTime/project_name`.
+You can find libcrt's project by link `https://github.com/TheCRatTime/project_name/`.
 
-### Build
-Needed:
-- C Compiler
-- CMake 3.10 and greater
-- GNU Make
-
-```bash
-cmake -B build
-cd build/
-make
-```
+*Example:* `https://github.com/TheCRatTime/arena/`.
 
 ### Examples
-You can found examples in **examples/** directory.
-
-### Documentation
-See: **Examples**.
+You can find examples in **examples/** directory.
 
 ### Authors
 TheCRatTime (lib**crt**)

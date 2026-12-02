@@ -20,40 +20,57 @@
      !defined(CRT_IMPORT3) && \
      !defined(CRT_IMPORT4) && \
      !defined(CRT_IMPORT5) && \
-     !defined(CRT_IMPORT6)
+     !defined(CRT_IMPORT6) && \
+     !defined(CRT_IMPORT7) && \
+     !defined(CRT_IMPORT8)
 #  error "Nothing imported, remove include or import something."
 # endif
 #endif
 
 #undef CRT_IMPORT_NOERROR
 
+#define crt_str1(x)   #x
+#define crt_str(x)    crt_str1(x)
+
 #ifdef CRT_IMPORT
-# include CRT_IMPORT
+# include crt_str(CRT_IMPORT.h)
 #endif
 
 #ifdef CRT_IMPORT2
-# include CRT_IMPORT2
+# include crt_str(CRT_IMPORT2.h)
 #endif
 
 #ifdef CRT_IMPORT3
-# include CRT_IMPORT3
+# include crt_str(CRT_IMPORT3.h)
 #endif
 
 #ifdef CRT_IMPORT4
-# include CRT_IMPORT4
+# include crt_str(CRT_IMPORT4.h)
 #endif
 
 #ifdef CRT_IMPORT5
-# include CRT_IMPORT5
+# include crt_str(CRT_IMPORT5.h)
 #endif
 
 #ifdef CRT_IMPORT6
-# include CRT_IMPORT6
+# include crt_str(CRT_IMPORT6.h)
 #endif
 
+#ifdef CRT_IMPORT7
+# include crt_str(CRT_IMPORT7.h)
+#endif
+
+#ifdef CRT_IMPORT8
+# include crt_str(CRT_IMPORT8.h)
+#endif
+
+#undef crt_str1
+#undef crt_str
 #undef CRT_IMPORT
 #undef CRT_IMPORT2
 #undef CRT_IMPORT3
 #undef CRT_IMPORT4
 #undef CRT_IMPORT5
 #undef CRT_IMPORT6
+#undef CRT_IMPORT7
+#undef CRT_IMPORT8

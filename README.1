@@ -2,34 +2,56 @@
 .\" --             Do not edit.            --
 .\" --     Copyright (C) TheCRatTime =)    --
 .\" --      Begin generated content:       --
-.TH "README" "1" "2026\-11\-21" "TheCRatTime"
+.TH "README" "1" "2026\-12\-02" "TheCRatTime"
 .SH LIBCRT
 \fBlibcrt\fR \- C RunTime library\&.
 .PP
 .SH DESCRIPTION
 This is a union of TheCRatTime'\&s libraries with namespaces and import system\&.
 .PP
+See \fBProvides\&.\&.\&.\fR to see library functions\&.
+.PP
 .SH FEATURES
 .br
-\fB\-\-\fR \fBNamespace\fR: all of functions starts with "Crt", to disable it, you can
+\fB\-\-\fR \fBNamespace\fR: all of functions starts with "Crt"/"crt_", to disable it, you can
 define \fBCRT_NOT_USE_NAMESPACE\fR and include headers
 from \fBunsafe/\fR directory\&.
 .PP
 .br
 \fB\-\-\fR \fBImport System\fR: e\&.g\&. for include \fBmem/atexit\&.h\fR you don'\&t write
-\fBlibcrt/mem/atexit\&.h\fR, you can define \fBCRT_IMPORT\fR (maximal value: 6)
+\fBlibcrt/mem/atexit\&.h\fR, you can define \fBCRT_IMPORT\fR (maximal value: 8)
 with \fB"mem/atexit\&.h"\fR and only include \fBlibcrt/crt\&.h\fR or
 \fBlibcrt/crt_import\&.h\fR\&.
 .PP
 .br
-\fB\-\-\fR \fBC89\fR/\fBANSI C\fR: FULL library written in this standard\&.
+\fB\-\-\fR \fBC89\fR/\fBANSI C\fR: code standard\&.
 .br
 \fB\-\-\fR \fBstb\-style\fR library
+.PP
+.SH BUILD
+Needed:
+.br
+\fB\-\-\fR C Compiler
+.br
+\fB\-\-\fR CMake 3\&.10 and greater
+.br
+\fB\-\-\fR CMake builder (like GNU Make)
+.PP
+.nf
+.RS 4
+cmake \-B build
+cd build/
+cmake \-\-build \&.
+.fi
+.RE
+.PP
 .PP
 .SH PROVIDES\&.\&.\&.
 The \fBlibcrt\fR provides some tools:
 .br
 \fB\-\-\fR \fBArena and Allocators\fR: you can found arena, debug and block allocator\&.
+.br
+\fB\-\-\fR \fBGarbage collector\fR: you don'\&t need to free data\&.
 .br
 \fB\-\-\fR \fBRLE and HEX\fR: tools that can compress data and encode string to hexadecimal format
 .br
@@ -43,32 +65,23 @@ The \fBlibcrt\fR provides some tools:
   where your program falling\&.
 .br
 \fB\-\-\fR \fBbetter\fR: project that makes your code better\&.
-.PP
-You can found project by link https://github\&.com/TheCRatTime/project_name\&.
-.PP
-.SH BUILD
-Needed:
 .br
-\fB\-\-\fR C Compiler
+\fB\-\-\fR \fBtui\fR: write headers, tags and logs\&.
 .br
-\fB\-\-\fR CMake 3\&.10 and greater
+\fB\-\-\fR \fBcint\fR: exact \fBuint\fR/\fBint\fR types, can wrap C99 \fBstdint\&.h\fR, have
+  macro like \fBPFu8\fR\&.
 .br
-\fB\-\-\fR GNU Make
+\fB\-\-\fR \fBcallback\fR: see funny messages at program signals\&.
+  Warning: uses \fBfputs\fR at signal handler (ISO 9899:1990 \- UB)\&.
+.br
+\fB\-\-\fR \fBdotenv\fR: \&.env file parser (\fBKEY=VALUE\fR)\&.
 .PP
-.nf
-.RS 4
-cmake \-B build
-cd build/
-make
-.fi
-.RE
+You can find libcrt'\&s project by link https://github\&.com/TheCRatTime/project_name/\&.
 .PP
+\fIExample:\fR https://github\&.com/TheCRatTime/arena/\&.
 .PP
 .SH EXAMPLES
-You can found examples in \fBexamples/\fR directory\&.
-.PP
-.SH DOCUMENTATION
-See: \fBEXAMPLES\fR\&.
+You can find examples in \fBexamples/\fR directory\&.
 .PP
 .SH AUTHORS
 TheCRatTime (lib\fBcrt\fR)

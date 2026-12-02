@@ -1,7 +1,7 @@
 #define CRT_SOURCE
 #define CRT_NOT_USE_NAMESPACE
 #define NEEDED_BIND
-#define CRT_IMPORT "unsafe/mem/arena.h"
+#define CRT_IMPORT unsafe/mem/arena
 #include "../include/libcrt/crt.h"
 
 #include <stdio.h>

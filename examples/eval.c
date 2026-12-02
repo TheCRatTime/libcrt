@@ -1,6 +1,6 @@
 #define CRT_SOURCE
 #define CRT_NOT_USE_NAMESPACE
-#define CRT_IMPORT "unsafe/tools/eval.h"
+#define CRT_IMPORT unsafe/tools/eval
 #include "../include/libcrt/crt.h"
 
 int main(void) {

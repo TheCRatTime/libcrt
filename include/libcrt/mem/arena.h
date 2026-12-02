@@ -73,7 +73,8 @@ void CrtFreeArena(CrtArena*);
 
 #include <stdlib.h>
 
-static int BadArena(CrtArena* arena) {
+int BadArena(CrtArena* arena);
+int BadArena(CrtArena* arena) {
   if (arena == NULL) {
     return 1;
   }

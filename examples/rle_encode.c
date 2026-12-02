@@ -1,6 +1,6 @@
 #define CRT_SOURCE
 #define CRT_NOT_USE_NAMESPACE
-#define CRT_IMPORT "unsafe/encodings/RLE.h"
+#define CRT_IMPORT unsafe/encodings/RLE
 #include "../include/libcrt/crt.h"
 
 #include <stdio.h>
